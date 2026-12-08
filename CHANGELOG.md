@@ -9,30 +9,30 @@ Release 12 of sanger-tol/ascc and the first full release and folds in changes ma
 
 ### `Fixes`
 
-- Update the nf-core template to 4.1.0
-- Update NF-Schema to 2.7.3 to take advantage cli arg type casting
-- Add `busco_lineage_mapping_file` parameter to allow custom lineage mapping files
+- Update the nf-core template to 4.1.0 by @DLBPointon
+- Update NF-Schema to 2.7.3 to take advantage cli arg type casting by @DLBPointon
+- Add `busco_lineage_mapping_file` parameter to allow custom lineage mapping files by @DLBPointon
   - These are stored in the `assets/` directory and are generated from the official busco mappings
   - The two options are:
     - `mapping_taxids-busco_dataset_name.eukaryota_odb10.2019-12-16.txt`
     - `mapping_taxids-busco_dataset_name.eukaryota_odb12.2025-01-15.txt`
-- Updated `RUN_READ_COVERAGE` which utilises the `SANGER-TOL` subworkflow `FASTX_MAP_LONG_READS` for single end reads
-- Fixes to param evaluations which control process execution
-- Fixes to correct a `[ConcurrentModificationException]` stopping the use of FCS_ADAPTOR output
-- `KMER_COUNTER` has been replaced with `COBIONTID_KMERCOUNTER` to increase efficiency
+- Updated `RUN_READ_COVERAGE` which utilises the `SANGER-TOL` subworkflow `FASTX_MAP_LONG_READS` for single end reads by @DLBPointon
+- Fixes to param evaluations which control process execution by @DLBPointon
+- Fixes to correct a `[ConcurrentModificationException]` stopping the use of FCS_ADAPTOR output by @DLBPointon
+- `KMER_COUNTER` has been replaced with `COBIONTID_KMERCOUNTER` to increase efficiency by @DLBPointon
   - This required the addition of `REFORMAT_NPY_2_CSV` to generate the kmer table
-- `FCSGX_RUNGX` has been updated to not depend on `modulecmd` instead, production profiles will instead default to a local installation of fcs_gx. Avoiding containerised options provided in the module
-- Samtools modules have been updated to `1.23.1`
-- Updated the main workflow so that `ORGANELLAR` and `GENOMIC` subworkflows have been merged into a single `ASCC` workflow [#216](https://github.com/sanger-tol/ascc/issues/216)
+- `FCSGX_RUNGX` has been updated to not depend on `modulecmd` instead, production profiles will instead default to a local installation of fcs_gx. Avoiding containerised options provided in the module by @DLBPointon
+- Samtools modules have been updated to `1.23.1` by @DLBPointon
+- Updated the main workflow so that `ORGANELLAR` and `GENOMIC` subworkflows have been merged into a single `ASCC` workflow [#216](https://github.com/sanger-tol/ascc/issues/216) by @DLBPointon
   - This was an artifact from when the two would have been doing significantly different processes
-- Updating `SANGER_TOL_BTK` to 0.11.1 (Bulbasaur H1) - NOTE: WILL NEED TO BE UPDATED TO 11.2
-- Created the `functions/local/ascc_utils.nf` containing some common utility functions for ASCC workflows
-- `run_*` params are now validated for any of the user input mix [#239](https://github.com/sanger-tol/ascc/issues/239)
-- Output from `AUTOFILTER` module has been further divided so that `REVIEW` and `INFO` lines in the `FCSGX` output are counted separately [#235](https://github.com/sanger-tol/ascc/issues/235)
-- Added `FASTA_CLEAN_FAIDX` nf-core subworkflow and added the output to tests
-- `countFasta` has been changed to, instead, use the `GENOME_STATS` json output which avoids some compute on the head
-- Cleaned the input channels to the major workflows by removing out-of-date/out-of-use channels
-- Move SEQKIT_SLIDING to main workflow - prevent running in multiple modules. (#244 @weaglesBio)
+- Updating `SANGER_TOL_BTK` to 0.11.1 (Bulbasaur H1) - NOTE: WILL NEED TO BE UPDATED TO 11.2 by @DLBPointon
+- Created the `functions/local/ascc_utils.nf` containing some common utility functions for ASCC workflows by @DLBPointon
+- `run_*` params are now validated for any of the user input mix [#239](https://github.com/sanger-tol/ascc/issues/239) by @DLBPointon
+- Output from `AUTOFILTER` module has been further divided so that `REVIEW` and `INFO` lines in the `FCSGX` output are counted separately [#235](https://github.com/sanger-tol/ascc/issues/235) by @DLBPointon
+- Added `FASTA_CLEAN_FAIDX` nf-core subworkflow and added the output to tests by @DLBPointon
+- `countFasta` has been changed to, instead, use the `GENOME_STATS` json output which avoids some compute on the head by @DLBPointon
+- Cleaned the input channels to the major workflows by removing out-of-date/out-of-use channels by @DLBPointon
+- Move SEQKIT_SLIDING to main workflow - prevent running in multiple modules [#244](https://github.com/sanger-tol/ascc/issues/244) by @weaglesBio
 
 ### `Parameters`
 

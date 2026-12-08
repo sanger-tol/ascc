@@ -4,7 +4,7 @@ process FASTXALIGN_PYFASTXINDEX {
 
     conda "${moduleDir}/environment.yml"
     container "${ workflow.containerEngine == 'singularity' && !task.ext.singularity_pull_docker_container ?
-        'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/63/637ecb387eaafe0b1689e3e32c5eda589e016cfd46c482946425181f69f0733e/data' :
+        'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/a3/a396eb7b9be55da22be5afdab58ec2690325cab090a8c16a3e326bac24e42d5f/data' :
         'community.wave.seqera.io/library/htslib_minimap2_pyfastx_samtools_click:bfd8f60cc27aa6d6' }"
 
     input:
