@@ -88,7 +88,6 @@ workflow RUN_READ_COVERAGE {
         false,
         true
     )
-    ch_versions     = ch_versions.mix(COVERM_CONTIG.out.versions)
 
     tsv_ch          = COVERM_CONTIG.out.coverage
                         .map { meta, file -> [ [id: meta.id] , file ] }
