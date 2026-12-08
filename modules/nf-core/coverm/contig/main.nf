@@ -3,9 +3,10 @@ process COVERM_CONTIG {
     label "process_medium"
 
     conda "${moduleDir}/environment.yml"
-    container "${ workflow.containerEngine == 'singularity' && !task.ext.singularity_pull_docker_container ?
-        'https://depot.galaxyproject.org/singularity/coverm:0.7.0--hcb7b614_4' :
-        'biocontainers/coverm:0.7.0--hcb7b614_4' }"
+    container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/2c/2c9114ac39917c64d263efe25aea99cb91f901e34052f5ade209dbf9778f32f4/data'
+        : 'community.wave.seqera.io/library/coverm:0.8.0--0c6c9d33963375ac'}"
+
 
     input:
     tuple val(meta), path(input)
