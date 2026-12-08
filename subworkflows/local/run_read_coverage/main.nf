@@ -85,7 +85,8 @@ workflow RUN_READ_COVERAGE {
         ch_out_bam,
         [[],[]],
         true,
-        false
+        false,
+        true
     )
     ch_versions     = ch_versions.mix(COVERM_CONTIG.out.versions)
 
