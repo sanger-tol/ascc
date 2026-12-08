@@ -86,7 +86,7 @@ workflow RUN_READ_COVERAGE {
         [[],[]],
         true,
         false,
-        true
+        false
     )
 
     tsv_ch          = COVERM_CONTIG.out.coverage
