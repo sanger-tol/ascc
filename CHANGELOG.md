@@ -9,7 +9,7 @@ Release 12 of sanger-tol/ascc and the first full release and folds in changes ma
 
 ### `Fixes`
 
-- Update the nf-core template to 4.1.0 by @DLBPointon
+- Update the nf-core template to 4.2.2 by @DLBPointon
 - Update NF-Schema to 2.7.3 to take advantage cli arg type casting by @DLBPointon
 - Add `busco_lineage_mapping_file` parameter to allow custom lineage mapping files by @DLBPointon
   - These are stored in the `assets/` directory and are generated from the official busco mappings
@@ -45,18 +45,19 @@ Release 12 of sanger-tol/ascc and the first full release and folds in changes ma
 
 ### `Dependencies`
 
-| Module                  | Tool                | Old Version | New Versions  |
-| ----------------------- | ------------------- | ----------- | ------------- |
-| `KMER_COUNTER`          | kmer_counter.py     | 1.0         | NA            |
-| `COBIONTID_KMERCOUNTER` | kmer-counter        | NA          | 1.1.2         |
-| `REFORMAT_NPY_2_CSV`    | npy_2_csv.py        | NA          | 1.0.0         |
-| `SAMTOOLS_DICT`         | samtools            | 1.22.1      | 1.23.1        |
-| `SAMTOOLS_FAIDX`        | samtools            | 1.22.1      | 1.23.1        |
-| `SAMTOOLS_SORT`         | samtools            | 1.22.1      | 1.23.1        |
-| `MINIMAP2_ALIGN2`       | minimap2 + samtools | 2.29 + 1.21 | 2.30 + 1.23.1 |
-| `BLAST_BLASTN`          | blastn              | 2.16.0+     | 2.17.0+       |
-| `BLAST_MAKEBLASTDB`     | blastn              | 2.16.0+     | 2.17.0+       |
-| `DIAMOND_BLASTX`        | diamond             | 2.1.12      | 2.2.1         |
+| Module                     | Tool                | Old Version | New Versions  |
+| -------------------------- | ------------------- | ----------- | ------------- |
+| `KMER_COUNTER`             | kmer_counter.py     | 1.0         | NA            |
+| `COBIONTID_KMERCOUNTER`    | kmer-counter        | NA          | 1.1.2         |
+| `COVERM_CONTIG`            | coverm              | 0.7.0       | 0.8.0         |
+| `REFORMAT_NPY_2_CSV`       | npy_2_csv.py        | NA          | 1.0.0         |
+| `SAMTOOLS_DICT`            | samtools            | 1.22.1      | 1.23.1        |
+| `SAMTOOLS_FAIDX`           | samtools            | 1.22.1      | 1.23.1        |
+| `SAMTOOLS_SORT`            | samtools            | 1.22.1      | 1.23.1        |
+| `MINIMAP2_ALIGN2`          | minimap2 + samtools | 2.29 + 1.21 | 2.30 + 1.23.1 |
+| `BLAST_BLASTN`             | blastn              | 2.16.0+     | 2.17.0+       |
+| `BLAST_MAKEBLASTDB`        | blastn              | 2.16.0+     | 2.17.0+       |
+| `DIAMOND_BLASTX`           | diamond             | 2.1.12      | 2.2.1         |
 
 ## [0.6.0] - Red Notebook [28/01/2025]
 
