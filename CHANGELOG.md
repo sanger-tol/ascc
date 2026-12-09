@@ -3,7 +3,7 @@
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.0.0] - Blue Bowls [XX/XX/XXXX]
+## [1.0.0] - Blue Bowls [XX/12/2026]
 
 Release 12 of sanger-tol/ascc and the first full release and folds in changes made to the pre-release 0.7.0 and 0.7.1 versions.
 
