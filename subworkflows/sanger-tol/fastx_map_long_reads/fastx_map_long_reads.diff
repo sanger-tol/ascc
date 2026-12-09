@@ -3,7 +3,15 @@ Changes in component 'sanger-tol/fastx_map_long_reads'
 Changes in 'fastx_map_long_reads/main.nf':
 --- subworkflows/sanger-tol/fastx_map_long_reads/main.nf
 +++ subworkflows/sanger-tol/fastx_map_long_reads/main.nf
-@@ -128,7 +128,6 @@
+@@ -32,7 +32,6 @@
+     // Module: Index FASTA files
+     //
+     FASTXALIGN_PYFASTXINDEX(ch_fasta.transpose())
+-    ch_versions = ch_versions.mix(FASTXALIGN_PYFASTXINDEX.out.versions)
+ 
+     //
+     // Logic: Identify FASTA chunks
+@@ -128,7 +127,6 @@
              ch_assemblies,
              false
          )

@@ -359,7 +359,7 @@
                 "asccTinyTest_V2_MITO/autofilter/assembly_filtering_removed_sequences.txt",
                 "asccTinyTest_V2_MITO/autofilter/fcs-gx_alarm_indicator_file.txt",
                 "asccTinyTest_V2_MITO/average_coverage",
-                "asccTinyTest_V2_MITO/average_coverage/asccTinyTest_V2_MITO.depth.txt",
+                "asccTinyTest_V2_MITO/average_coverage/asccTinyTest_V2_MITO.depth.tsv",
                 "asccTinyTest_V2_MITO/cleaned_input",
                 "asccTinyTest_V2_MITO/cleaned_input/asccTinyTest_V2_MITO.fasta",
                 "asccTinyTest_V2_MITO/cleaned_input/asccTinyTest_V2_MITO.fasta.dict",
@@ -818,10 +818,10 @@
             ],
             true
         ],
-        "timestamp": "2026-10-23T13:37:29.202095534",
+        "timestamp": "2026-12-08T20:33:49.975424688",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.04.3"
         }
     }
 }

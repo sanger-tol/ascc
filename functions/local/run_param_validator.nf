@@ -169,7 +169,7 @@ ${runParams}
         error(
             """
 \u001b[31mRUN_Params are invalid:\u001b[39m
-${errors.collect { " - ${it}" }.join('\n')}
+${errors.collect { err -> " - ${err}" }.join('\n')}
             """.stripIndent()
         )
     }

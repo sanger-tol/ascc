@@ -9,21 +9,21 @@ Release 12 of sanger-tol/ascc and the first full release and folds in changes ma
 
 ### `Fixes`
 
-- Update the nf-core template to 4.1.0
-- Update NF-Schema to 2.7.3 to take advantage cli arg type casting
-- Add `busco_lineage_mapping_file` parameter to allow custom lineage mapping files
+- Update the nf-core template to 4.2.2 by @DLBPointon
+- Update NF-Schema to 2.7.3 to take advantage cli arg type casting by @DLBPointon
+- Add `busco_lineage_mapping_file` parameter to allow custom lineage mapping files by @DLBPointon
   - These are stored in the `assets/` directory and are generated from the official busco mappings
   - The two options are:
     - `mapping_taxids-busco_dataset_name.eukaryota_odb10.2019-12-16.txt`
     - `mapping_taxids-busco_dataset_name.eukaryota_odb12.2025-01-15.txt`
-- Updated `RUN_READ_COVERAGE` which utilises the `SANGER-TOL` subworkflow `FASTX_MAP_LONG_READS` for single end reads
-- Fixes to param evaluations which control process execution
-- Fixes to correct a `[ConcurrentModificationException]` stopping the use of FCS_ADAPTOR output
-- `KMER_COUNTER` has been replaced with `COBIONTID_KMERCOUNTER` to increase efficiency
+- Updated `RUN_READ_COVERAGE` which utilises the `SANGER-TOL` subworkflow `FASTX_MAP_LONG_READS` for single end reads by @DLBPointon
+- Fixes to param evaluations which control process execution by @DLBPointon
+- Fixes to correct a `[ConcurrentModificationException]` stopping the use of FCS_ADAPTOR output by @DLBPointon
+- `KMER_COUNTER` has been replaced with `COBIONTID_KMERCOUNTER` to increase efficiency by @DLBPointon
   - This required the addition of `REFORMAT_NPY_2_CSV` to generate the kmer table
-- `FCSGX_RUNGX` has been updated to not depend on `modulecmd` instead, production profiles will instead default to a local installation of fcs_gx. Avoiding containerised options provided in the module
-- Samtools modules have been updated to `1.23.1`
-- Updated the main workflow so that `ORGANELLAR` and `GENOMIC` subworkflows have been merged into a single `ASCC` workflow [#216](https://github.com/sanger-tol/ascc/issues/216)
+- `FCSGX_RUNGX` has been updated to not depend on `modulecmd` instead, production profiles will instead default to a local installation of fcs_gx. Avoiding containerised options provided in the module by @DLBPointon
+- Samtools modules have been updated to `1.23.1` by @DLBPointon
+- Updated the main workflow so that `ORGANELLAR` and `GENOMIC` subworkflows have been merged into a single `ASCC` workflow [#216](https://github.com/sanger-tol/ascc/issues/216) by @DLBPointon
   - This was an artifact from when the two would have been doing significantly different processes
 - Updating `SANGER_TOL_BTK` to 0.11.1 (Bulbasaur H1) - NOTE: WILL NEED TO BE UPDATED TO 11.2
 - Created the `functions/local/ascc_utils.nf` containing some common utility functions for ASCC workflows
@@ -49,6 +49,7 @@ Release 12 of sanger-tol/ascc and the first full release and folds in changes ma
 | ----------------------- | ------------------- | ----------- | ------------- |
 | `KMER_COUNTER`          | kmer_counter.py     | 1.0         | NA            |
 | `COBIONTID_KMERCOUNTER` | kmer-counter        | NA          | 1.1.2         |
+| `COVERM_CONTIG`         | coverm              | 0.7.0       | 0.8.0         |
 | `REFORMAT_NPY_2_CSV`    | npy_2_csv.py        | NA          | 1.0.0         |
 | `SAMTOOLS_DICT`         | samtools            | 1.22.1      | 1.23.1        |
 | `SAMTOOLS_FAIDX`        | samtools            | 1.22.1      | 1.23.1        |
