@@ -33,6 +33,7 @@ lint:
     - docs/images/nf-core-ascc_logo_light.png
     - docs/images/nf-core-ascc_logo_dark.png
     - .prettierignore
+    - .gitattributes
   multiqc_config: false
   nextflow_config:
     - manifest.name
@@ -41,7 +42,7 @@ lint:
     - params.schema_ignore_params
     - params.validationSchemaIgnoreParams
   template_strings: false
-nf_core_version: 3.5.2
+nf_core_version: 4.2.2
 repository_type: pipeline
 template:
   author: DLBPointon, eeaunin
@@ -55,4 +56,4 @@ template:
     - igenomes
     - fastqc
     - multiqc
-  version: 0.6.0
+  version: 1.0.0

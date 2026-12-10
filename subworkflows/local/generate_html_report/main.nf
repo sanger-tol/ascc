@@ -17,14 +17,12 @@ workflow GENERATE_HTML_REPORT_WORKFLOW {
     reference_fasta            // channel: [ val(meta), [ reference_fasta ] ]
     fasta_sanitation_log       // channel: [ val(meta), [ fasta_sanitation_log ] ]
     fasta_length_filtering_log // channel: [ val(meta), [ fasta_length_filtering_log ] ]
-    params_file                // channel: [ params_file ]
+    _params_file               // channel: [ params_file ]
     fcsgx_report_txt           // channel: [ val(meta), [ fcsgx_report_txt ] ]
     fcsgx_taxonomy_rpt         // channel: [ val(meta), [ fcsgx_taxonomy_rpt ] ]
     btk_dataset                // channel: [ val(meta), [ btk_dataset ] ]
 
     main:
-    ch_versions = channel.empty()
-
     // Convert params to JSON for passing to the HTML report
     def paramsJson = groovy.json.JsonOutput.toJson(params)
 
@@ -32,8 +30,7 @@ workflow GENERATE_HTML_REPORT_WORKFLOW {
     // LOGIC: COMBINE ALL INPUT CHANNELS AND ANNOTATE THEM WITH PROCESS TAGS
     //
     reference_fasta
-        .map{ meta, file -> [[id: meta.id], file] }
-
+        .map{ meta, file -> tuple([id: meta.id], file) }
         // REMAINDER means that if there isn't a matching
         // meta.id, it adds a [] in it's place therefore
         // retaining the empty channel
@@ -45,7 +42,11 @@ workflow GENERATE_HTML_REPORT_WORKFLOW {
         .join(fcs_adaptor
             .map { meta, files ->
                         // LOGIC: SORT INTO PREDICTABLE ORDER
-                        def sorted_files = files.sort { file ->
+                        // NOTE: `sort(false)` returns a NEW list. The default `sort{}`
+                        //       mutates in place, and the list emitted by `groupTuple()`
+                        //       is the SAME instance shared with every other consumer of
+                        //       this channel -> `ConcurrentModificationException`.
+                        def sorted_files = (files ?: []).sort(false) { file ->
                             file.toString().contains('_euk') ? 0 :
                             file.toString().contains('_prok') ? 1 : 2
                         }
@@ -95,9 +96,7 @@ workflow GENERATE_HTML_REPORT_WORKFLOW {
         channel.value(paramsJson),                                             // JSON string can be used multiple times
         channel.fromPath("${projectDir}/assets/css/*.css").collect()           // channel.of one (CSS files)
     )
-    ch_versions = ch_versions.mix(GENERATE_HTML_REPORT.out.versions)
 
     emit:
     report    = GENERATE_HTML_REPORT.out.report
-    versions  = ch_versions
 }

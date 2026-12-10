@@ -32,7 +32,6 @@ workflow FASTX_MAP_LONG_READS {
     // Module: Index FASTA files
     //
     FASTXALIGN_PYFASTXINDEX(ch_fasta.transpose())
-    ch_versions = ch_versions.mix(FASTXALIGN_PYFASTXINDEX.out.versions)
 
     //
     // Logic: Identify FASTA chunks
@@ -128,7 +127,6 @@ workflow FASTX_MAP_LONG_READS {
             ch_assemblies,
             false
         )
-        ch_versions = ch_versions.mix(BAM_SAMTOOLS_MERGE_MARKDUP.out.versions)
 
         ch_output_bam       = ch_output_bam.mix(BAM_SAMTOOLS_MERGE_MARKDUP.out.bam)
         ch_output_bam_index = ch_output_bam.mix(BAM_SAMTOOLS_MERGE_MARKDUP.out.bam_index)
